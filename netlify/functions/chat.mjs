@@ -1,3 +1,4 @@
+import { checkUser } from '../../server/auth.js';
 import { askTutor } from '../../server/tutor.js';
 
 export default async (request) => {
@@ -5,12 +6,10 @@ export default async (request) => {
     return Response.json({ error: 'Method not allowed' }, { status: 405 });
   }
 
-  const { APP_PASSWORD } = process.env;
-  if (APP_PASSWORD && request.headers.get('x-app-password') !== APP_PASSWORD) {
-    return Response.json({ error: 'Wrong password' }, { status: 401 });
-  }
-
   try {
+    const denied = await checkUser(request.headers.get('authorization'));
+    if (denied) return Response.json({ error: denied.error }, { status: denied.status });
+
     const { scenario, messages } = await request.json();
     return Response.json(await askTutor(scenario, messages));
   } catch (error) {
