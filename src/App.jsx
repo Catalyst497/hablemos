@@ -9,7 +9,7 @@ export default function App() {
   return (
     <main className="mx-auto flex h-dvh max-w-2xl flex-col p-3 text-gray-700">
       <header className="mb-3 flex items-center justify-between">
-        <h1 className="text-3xl font-black text-green-500">Charla</h1>
+        <h1 className="text-3xl font-black text-green-500">Hablamos</h1>
         {activeChat && <Button onClick={close}>Menu</Button>}
       </header>
       {activeChat ? (
